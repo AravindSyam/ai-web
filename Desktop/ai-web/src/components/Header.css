@@ -1,0 +1,143 @@
+
+.header {
+  width: 100%;
+  background-color: var(--color-neutral-0);
+  border-bottom: 1px solid var(--color-neutral-150);
+  z-index: 100;
+
+  &.header-sticky {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  min-height: 72px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-neutral-900);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  .logo-icon {
+    font-size: 1.5rem;
+  }
+
+  .logo-text {
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-500),
+      var(--color-accent-purple)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex: 1;
+  margin-left: var(--space-12);
+
+  .nav-link {
+    color: var(--color-neutral-600);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+
+    &:hover {
+      color: var(--color-primary-500);
+    }
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 0.375rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+
+  span {
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-neutral-800);
+    border-radius: 2px;
+    transition: all var(--transition-fast);
+  }
+
+  &.active {
+    span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: var(--space-2);
+    background-color: var(--color-neutral-0);
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-neutral-150);
+    display: none;
+    margin-left: 0;
+
+    &.active {
+      display: flex;
+    }
+
+    .nav-link {
+      padding: var(--space-3) 0;
+      font-size: 1rem;
+    }
+  }
+}
